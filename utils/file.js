@@ -3,8 +3,8 @@ const fs = require("fs").promises
 
 const dataDir = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(process.cwd(), "data")
 async function read(fileName) {
+    const file = path.join(dataDir, fileName)
     try {
-        const file = path.join(dataDir, fileName)
         const data = await fs.readFile(file, "utf8")
         return JSON.parse(data)
     } catch (err) {

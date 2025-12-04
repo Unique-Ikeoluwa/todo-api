@@ -1,0 +1,22 @@
+[
+  {
+    "id": "0f1cd943-a6f6-4c55-9287-1aba94b9bff9",
+    "userId": "82827ef9-ad29-4544-a82c-bbc12a50b28f",
+    "title": "Learn Node",
+    "description": "Finish todo API",
+    "dueDate": "2025-12-12",
+    "priority": "high",
+    "createdAt": "2025-12-04T11:17:57.756Z",
+    "completed": false
+  },
+  {
+    "id": "d9c25c72-a202-4f30-a170-f263ca99961c",
+    "userId": "82827ef9-ad29-4544-a82c-bbc12a50b28f",
+    "title": "Learn Hausa",
+    "description": "Finish learning",
+    "dueDate": "2025-12-12",
+    "priority": "low",
+    "createdAt": "2025-12-04T11:26:20.980Z",
+    "completed": false
+  }
+]

@@ -8,10 +8,10 @@ async function getTodo(req, res, next) {
     try{
         const todos = await read(TODOS_FILE)
         const userTodos = todos.filter(usertodo => usertodo.userId === req.user.id);
-        if (userTodos < 1){
+        if (userTodos.length < 1){
             return res.status(201).json({data: []})
         }
-        res.status(201).json({ userTodos })
+        res.status(200).json({ userTodos })
     } catch (err){
         next(err)
     }
@@ -36,7 +36,7 @@ async function createTodo(req, res, next) {
         }
         todos.push(newTodo)
         await write(TODOS_FILE, todos)
-        res.status(201).json({message: "A new todo created successfully"})
+        res.status(201).json({message: "A new todo created successfully", data: newTodo})
     } catch (err) {
         next(err)
     }
@@ -110,33 +110,13 @@ async function fullTodoUpdate(req, res, next) {
     }
 }
 
-// async function fullTodoUpdate(req, res, next) {
-//     try{
-//         const { id } = req.params
-//         const { title, description, dueDate, priority } = req.body
-//         if(!title || !description || !dueDate || !priority){
-//            return res.status(401).json({message: "All fields required"})
-//         }
-//         const todos = await read(TODOS_FILE)
-//         const todoIndex = todos.findIndex(todo => todo.userId === req.user.id && todo.id === id);
-//         if (todoIndex === -1){
-//             return res.status(404).json({message: "no todo found"})
-//         }
-//         todos[todoIndex] = {...todos[todoIndex], title, description, dueDate, priority, updatedAt: new Date().toISOString()}
-//         await write(TODOS_FILE, todos)
-//         res.status(200).json({data: todos[todoIndex]})
-//     }
-//     catch(err){
-//         next(err)
-//     }
-// }
 
 async function deleteTodo(req, res, next) {
     try{
         const {id} = req.params
         const todos = await read(TODOS_FILE)
         const idx = todos.findIndex(todo => todo.id === id && todo.userId === req.user.id)
-        const deletedTodo = todos.splice(idx, 1)
+        const deletedTodo = todos.splice(idx, 1)[0]
         await write(TODOS_FILE, todos)
         res.status(200).json({message: "Todo deleted successfully", data: deletedTodo})
     } catch(err){
@@ -144,18 +124,5 @@ async function deleteTodo(req, res, next) {
     }
 }
 
-// async function deleteTodo(req, res, next) {
-//     try{
-//         const {id} = req.params
-//         const todos = await read(TODOS_FILE)
-//         const newTodos = todos.filter(todo => !(todo.id === id && todo.userId === req.user.id))
-//         if(newTodos.length === todos.length){
-//             return res.status(404).json({message: "No todo found"})
-//         }
-//         await write(TODOS_FILE, newTodos)
-//         res.status(200).json({message: "Todo deleted successfully"})
-//     } catch(err){
-//         next(err)
-//     }
-// }
+
 module.exports = { getTodo, createTodo, getTodobyId, fullTodoUpdate, updateTodo, deleteTodo}

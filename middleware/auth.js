@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken")
 
 function auth(req, res, next){
     const authHeader = req.headers.authorization
-    if(authHeader){
+    if(!authHeader){
         return res.status(401).json({message: "Authorization header missing"})
     }
     const [type, token] = authHeader.split(" ")

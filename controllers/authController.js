@@ -6,7 +6,7 @@ const { read, write } = require("../utils/file");
 
 const USERS_FILE = "users.json";
 function createToken(payload){
-    jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || "1h" })
+    return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || "1h" })
 }
 
 async function register(req, res, next) {
@@ -28,13 +28,13 @@ async function register(req, res, next) {
         if (password.length < 7){
             return res.status(409).json({ message: "Password is too weak/short" });
         }
-        const hashedPassword = await bcrypt(password, 10)
+        const hashedPassword = await bcrypt.hash(password, 10)
         const newUser = {
             id: uuidv4(),
             email,
             username: userName,
             password: hashedPassword,
-            createdAt: new Date().toISOString
+            createdAt: new Date().toISOString()
         }
         users.push(newUser)
         await write(USERS_FILE, users)
